@@ -1,0 +1,13 @@
+com/chat/mediaservice/exception/GlobalExceptionHandler$ErrorResponse.class
+com/chat/mediaservice/controller/MediaController.class
+com/chat/mediaservice/MediaServiceApplication.class
+com/chat/mediaservice/dto/MediaDtos$MediaResponse.class
+com/chat/mediaservice/config/S3BucketInitializer.class
+com/chat/mediaservice/exception/ApiException.class
+com/chat/mediaservice/config/S3Config.class
+com/chat/mediaservice/service/impl/MediaServiceImpl.class
+com/chat/mediaservice/dto/MediaDtos.class
+com/chat/mediaservice/service/MediaService.class
+com/chat/mediaservice/repository/MediaRepository.class
+com/chat/mediaservice/domain/Media.class
+com/chat/mediaservice/exception/GlobalExceptionHandler.class
