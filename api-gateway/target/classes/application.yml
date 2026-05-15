@@ -1,0 +1,56 @@
+server:
+  port: ${PORT:8080}
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins:
+              - "http://localhost:4200"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - OPTIONS
+            allowedHeaders: "*"
+            allowCredentials: true
+      routes:
+        - id: auth-service
+          uri: ${AUTH_SERVICE_URL:http://localhost:8081}
+          predicates:
+            - Path=/auth/**,/oauth2/**,/login/oauth2/**
+        - id: room-service
+          uri: ${ROOM_SERVICE_URL:http://localhost:8082}
+          predicates:
+            - Path=/rooms/**
+        - id: message-service
+          uri: ${MESSAGE_SERVICE_URL:http://localhost:8083}
+          predicates:
+            - Path=/messages/**
+        - id: presence-service
+          uri: ${PRESENCE_SERVICE_URL:http://localhost:8084}
+          predicates:
+            - Path=/presence/**
+        - id: websocket-service
+          uri: ${WEBSOCKET_SERVICE_URL:http://localhost:8085}
+          predicates:
+            - Path=/ws/**,/topic/**,/app/**,/api/chat/**,/uploads/**
+        - id: media-service
+          uri: ${MEDIA_SERVICE_URL:http://localhost:8086}
+          predicates:
+            - Path=/media/**
+        - id: notification-service
+          uri: ${NOTIFICATION_SERVICE_URL:http://localhost:8087}
+          predicates:
+            - Path=/notifications/**
+        - id: status-service
+          uri: ${STATUS_SERVICE_URL:http://localhost:8088}
+          predicates:
+            - Path=/status/**
+security:
+  jwt:
+    secret: ${JWT_SECRET:ZmFrZWZha2VmYWtlZmFrZWZha2VmYWtlZmFrZWZha2VmYWtlZmFrZWZha2U=}

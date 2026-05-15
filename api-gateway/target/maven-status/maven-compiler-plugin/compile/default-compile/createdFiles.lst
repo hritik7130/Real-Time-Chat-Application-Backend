@@ -1,0 +1,3 @@
+com/chat/apigateway/security/JwtValidationFilter.class
+com/chat/apigateway/ApiGatewayApplication.class
+com/chat/apigateway/config/SecurityConfig.class
